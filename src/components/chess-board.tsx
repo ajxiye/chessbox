@@ -119,7 +119,7 @@ export function ChessBoard() {
     setLastMove(last ? { from: last.from, to: last.to } : null);
   }
 
-  function commitMove(from: Square, to: Square, promote?: string) {
+  function commitMove(from: Square, to: Square, promote?: "q" | "r" | "b" | "n") {
     try {
       const move = game.move(promote ? { from, to, promotion: promote } : { from, to });
       if (!move) return;
