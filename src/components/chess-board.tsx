@@ -1,7 +1,7 @@
 "use client";
 
 import { Chess, type Move, type Square } from "chess.js";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 type BoardPiece = {
   id: string;
@@ -88,9 +88,9 @@ function moveStatus(game: Chess) {
 }
 
 export function ChessBoard() {
-  const gameRef = useRef(new Chess());
-  const [fen, setFen] = useState(gameRef.current.fen());
-  const [pieces, setPieces] = useState<BoardPiece[]>(() => piecesFromGame(gameRef.current));
+  const [game] = useState(() => new Chess());
+  const [fen, setFen] = useState(() => game.fen());
+  const [pieces, setPieces] = useState<BoardPiece[]>(() => piecesFromGame(game));
   const [selected, setSelected] = useState<Square | null>(null);
   const [lastMove, setLastMove] = useState<{ from: Square; to: Square } | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -99,7 +99,6 @@ export function ChessBoard() {
   const [panelTab, setPanelTab] = useState<"moves" | "details">("moves");
   const [copied, setCopied] = useState<"fen" | "pgn" | null>(null);
 
-  const game = gameRef.current;
   const history = game.history({ verbose: true });
   const legalTargets = useMemo(() => {
     if (!selected) return [];
