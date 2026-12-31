@@ -1,5 +1,5 @@
-import { ChessPlatform } from "@/components/chess-game";
+import { PlayScreen } from "@/components/play-screen";
 
 export default function HomePage() {
-  return <ChessPlatform />;
+  return <PlayScreen />;
 }

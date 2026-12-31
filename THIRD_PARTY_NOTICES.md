@@ -1,50 +1,28 @@
 # Third-party notices
 
-| Component | Version | Licence | Source |
-| --- | --- | --- | --- |
-| Next.js | 16.x | MIT | https://github.com/vercel/next.js |
-| React / React DOM | 19.x | MIT | https://github.com/facebook/react |
-| chess.js | 1.x | BSD-2-Clause | https://github.com/jhlywa/chess.js |
-| Stockfish.js | 19.0.1, lite single-threaded WASM | GPL-3.0 | https://github.com/nmrugg/stockfish.js/tree/v19.0.1 |
-| Figtree | Google Fonts | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Figtree |
+ChessBox includes or depends on the following third-party projects and assets. Their licences remain in force; these notices do not replace the full licence texts.
 
-## Stockfish
+## CBurnett chess pieces
 
-Stockfish.js runs in a separate browser Web Worker and is distributed unmodified. Its source is available from the Stockfish.js project above. The upstream engine is https://github.com/official-stockfish/Stockfish.
+- Artwork: CBurnett chess piece set.
+- Author: Colin M. L. Burnett.
+- Source distribution: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+- Licence: GNU General Public License, version 2 or (at your option) any later version (GPL-2.0-or-later).
+- Local copies: public/pieces/cburnett/
 
-Stockfish is licensed under GNU GPL version 3.0. The full licence text is at https://www.gnu.org/licenses/gpl-3.0.txt. A build-specific notice is copied into `public/engine/NOTICE.txt` beside the engine assets during installation/build.
+The SVG artwork is provided separately from ChessBox's original source code. The corresponding licence is available at https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
 
-ChessBox is an independent project and is not affiliated with or endorsed by the Stockfish developers.
+## chess.js
 
+- Project: https://github.com/jhlywa/chess.js
+- Licence: BSD-2-Clause.
+- Used for legal chess move generation and game-state validation.
 
-## Chess piece artwork: CBurnett
+## Next.js and React
 
-ChessBox uses the CBurnett SVG piece artwork created by Colin M. L. Burnett. The SVG files are loaded from the pinned public Lichess source revision at runtime; ChessBox does not modify or re-host the artwork.
+- Projects: https://nextjs.org/ and https://react.dev/
+- Licence: MIT.
 
-- Author: Colin M. L. Burnett (Cburnett)
-- Source: https://github.com/lichess-org/lila/tree/b27e1b4b0c1cd55dc3f6a33d6503d337315b2ba5/public/piece/cburnett
-- Upstream source licensing record: https://github.com/lichess-org/lila/blob/master/COPYING.md
-- Licence: GNU General Public License, version 2 or later (GPL-2.0-or-later)
-- Full licence text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+## Licence separation
 
-The CBurnett artwork is a separately licensed asset set. This notice does not relicense the ChessBox application code. ChessBox does not use or copy the Chessground board implementation; its board layout and interaction code are maintained independently.
-
-
-## Lichess puzzle data
-
-ChessBox fetches the daily training puzzle from the public Lichess API at https://lichess.org/api/puzzle/daily. Lichess states that its puzzle collection is in the public domain and the downloadable puzzle database is released under CC0. Puzzle positions and metadata are displayed from that public API.
-
-- API documentation: https://lichess.org/api
-- Public puzzle database and CC0 notice: https://database.lichess.org/#puzzles
-
-ChessBox is independent and is not affiliated with Lichess.
-
-
-## Lichess puzzle data
-
-ChessBox fetches the daily training puzzle from the public Lichess API at https://lichess.org/api/puzzle/daily. Lichess states that its puzzle collection is in the public domain and the downloadable puzzle database is released under CC0. Puzzle positions and metadata are displayed from that public API.
-
-- API documentation: https://lichess.org/api
-- Public puzzle database and CC0 notice: https://database.lichess.org/#puzzles
-
-ChessBox is independent and is not affiliated with Lichess.
+ChessBox's original source code is MIT-licensed. Third-party assets and dependencies are not relicensed by that declaration. Preserve their copyright notices and comply with their respective licences when redistributing the project.

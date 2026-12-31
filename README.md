@@ -1,63 +1,63 @@
 # ChessBox
 
-**An Open Source Chess Website.**
+A free, open-source chess platform in progress.
 
-ChessBox is a free, open-source chess playground designed to grow into a full chess platform. It runs as a static site on GitHub Pages, with game rules and the chess engine running in the visitor's browser.
+ChessBox is being rebuilt around a simple idea: serious chess tools should feel welcoming, quick and enjoyable to use. The interface is deliberately warm and tactile rather than futuristic. The board uses CBurnett artwork, warm amber and ivory squares, a quiet charcoal frame and restrained motion.
 
-## Playable features
+## Current direction
 
-- **Play vs Stockfish:** adjustable engine strength, choose White or Black, local WebAssembly engine
-- **Local two-player:** pass-and-play on one device
-- **Legal chess:** moves, castling, en passant, promotion, check, checkmate and draw detection through chess.js
-- **Board interaction:** click-to-move, drag-and-drop, legal move dots, capture indicators, last-move highlights and board flipping
-- **Move tools:** undo, move history, FEN copy, PGN copy, FEN import and PGN import
-- **Analysis:** Stockfish principal variation and evaluation for the current position
-- **Puzzles:** original mate-in-one exercises
-- **Learn:** introductory lines for the Italian Game, Ruy Lopez, Queen's Gambit and London System
+- A clean, competitive play workspace.
+- A custom chessboard renderer with short, controlled piece movement.
+- Legal chess rules through chess.js.
+- CBurnett pieces bundled locally.
+- Static deployment to GitHub Pages for the early frontend.
+- No ads, subscriptions, premium tiers or tracking by default.
 
-## What is not online yet
+## Current state
 
-GitHub Pages serves static files. It cannot run the trusted server required for accounts, real-time matchmaking, ratings, chat, cloud game storage, or anti-cheat. Those features are not faked or simulated in this build. They need a separate backend and a clear hosting/privacy plan. Local games, puzzles and engine analysis work without an account.
+The first rebuild milestone is a local chessboard experience. It supports legal moves, captures, castling, en passant, promotion, check/checkmate/draw detection, move history, undo, board flipping and FEN/PGN copying.
 
-## Tech
+Online accounts, matchmaking, ratings, chat, tournaments, cloud games and server-side anti-cheat are not part of this static frontend yet. They will need a separate backend and operational hosting plan. The interface must not pretend those systems exist before they are implemented.
+
+## Technology
 
 - Next.js App Router with static export
-- React + TypeScript
-- chess.js for chess rules
-- Stockfish.js 19 lite single-threaded WebAssembly for computer play and analysis
-- Plain CSS and Figtree
+- React and TypeScript
+- chess.js for legal chess rules
+- Original CBurnett SVG pieces from Lichess
+- Plain CSS with no UI framework or animation-heavy chessboard dependency
 
 ## Run locally
 
-Requirements: Node.js 20.9+ and npm.
+Requirements: Node.js 22 or newer and npm.
 
-```bash
-git clone https://github.com/ajxiye/chessbox.git
-cd chessbox
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-The install/build scripts copy the Stockfish browser worker and WebAssembly file from the npm package into `public/engine`.
+1. Clone this repository.
+2. Run `npm install`.
+3. Run `npm run dev`.
+4. Open http://localhost:3000.
 
 ## Build for GitHub Pages
 
-```bash
-GITHUB_PAGES=true npm run build
-```
+Run:
 
-The static website is generated in `out/`. The included GitHub Actions workflow builds and deploys the site to:
+`GITHUB_PAGES=true npm run build`
 
-`https://ajxiye.github.io/chessbox/`
+The static website is generated in `out/`. The GitHub Actions workflow deploys it to:
 
-Every push to `main` triggers a new deployment. In GitHub, set **Settings → Pages → Build and deployment → Source → GitHub Actions** if it is not already selected.
+https://ajxiye.github.io/chessbox/
 
-## License
+In repository settings, set Pages → Build and deployment → Source to GitHub Actions.
 
-ChessBox's original code is licensed under the MIT License. Third-party components keep their own licences. Stockfish.js is GPL-3.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the notice generated beside the engine assets.
+## Project structure
 
-## Contributing
+- `src/app/`: routes, metadata and global styles.
+- `src/components/`: shared application shell and play experience.
+- `src/lib/`: chess rules helpers and board presentation models.
+- `public/pieces/cburnett/`: locally bundled CBurnett SVG artwork.
+- `docs/`: product direction and architecture notes.
 
-Issues and pull requests are welcome. Please run `npm run typecheck`, `npm run lint`, and `npm run build` before opening a pull request.
+## Open source
+
+ChessBox's original source code is licensed under the MIT License. Third-party assets and packages retain their own licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ChessBox is intended to remain free to use. Hosting and server infrastructure may have operating costs; the project will document those honestly rather than hiding them behind paid feature tiers.
